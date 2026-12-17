@@ -45,7 +45,7 @@ except ImportError:
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "8609276795:AAGRIVqx-kHmnCbFY0XTNj3clKK3DtHe9Mc").strip()
 
-_env_admins = os.getenv("7212602902", "")
+_env_admins = os.getenv("ADMIN_IDS", "")
 if _env_admins:
     ADMIN_IDS = [int(x.strip()) for x in _env_admins.split(",") if x.strip().isdigit()]
 else:
