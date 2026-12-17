@@ -45,13 +45,21 @@ except ImportError:
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "8609276795:AAGRIVqx-kHmnCbFY0XTNj3clKK3DtHe9Mc").strip()
 
-_env_admins = os.getenv("ADMIN_IDS", "")
+_env_admins = os.getenv("7212602902", "")
 if _env_admins:
     ADMIN_IDS = [int(x.strip()) for x in _env_admins.split(",") if x.strip().isdigit()]
 else:
     ADMIN_IDS = [7212602902]
-        # Put your Telegram User ID(s) here, e.g.:
-        # 123456789
+
+# Turso Cloud DB (optional: leave empty to use Mock DB)
+TURSO_URL   = os.getenv("TURSO_URL", "libsql://jaxooocpm-mmmmmmhgghh.aws-ap-south-1.turso.io").strip()
+TURSO_TOKEN = os.getenv("TURSO_TOKEN", "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhIjoicnciLCJleHAiOjE3OTc2NTA2NTAsImlhdCI6MTc5NzA0NTg1MCwiaWQiOiIwMWEyNjg0Ni1mZDAxLTdmNjMtYTFlMi1hMjZkZGU1OGUxNTIiLCJraWQiOiJrVDU3eUVSNkxDTnhVVE9oTC1zSF93Q3JrOE9FcF9sLV94Q1IwZHhLbHJvIiwicmlkIjoiODUyM2ZkZWUtOTZlOC00ZTQ1LWI3MGQtMDY1MzQwOTY3OWJiIn0.s1eIufIWDInNBLH2b85eSEUdM6UOvA4TtiWu2r3o9bicMagbNq4iwOACzrTRX0Xgq_nGLXNVzT9Y_R-xIRpUBA").strip()
+
+# PROXY CONFIG (Webshare Frankfurt HTTP Proxy)
+PROXY_TYPE  = os.getenv("PROXY_TYPE", "http").strip().lower()
+PROXY_USER  = os.getenv("PROXY_USER", "gjdwiuwq").strip()
+PROXY_PASS  = os.getenv("PROXY_PASS", "6kptj4d07mkf").strip()
+PROXY_HOST  = os.getenv("PROXY_HOST", "64.137.10.153:5803").strip()
 
 # ═══ Sub-admin permission system ═══
 ADMIN_PERMISSIONS = {
